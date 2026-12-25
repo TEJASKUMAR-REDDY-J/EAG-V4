@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "WhyMove: the price detective agent",
+  "version": "1.0.0",
+  "description": "An AI agent that works out why a stock moved: it fetches prices and news, does the maths, shows every step, and watches prices for you.",
+  "permissions": ["sidePanel", "storage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open WhyMove", "default_icon": { "32": "icons/32.png", "128": "icons/128.png" } },
+  "icons": { "32": "icons/32.png", "128": "icons/128.png" }
+}

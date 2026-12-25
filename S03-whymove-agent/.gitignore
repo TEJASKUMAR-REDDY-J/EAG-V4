@@ -1,0 +1,5 @@
+.env
+.test-profile/
+logs/
+video/
+tests/panel.png

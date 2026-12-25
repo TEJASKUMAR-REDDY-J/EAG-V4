@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhyMove</title>
+<style>
+  :root { --bg: #f4f6f9; --card: #fff; --ink: #14202e; --soft: #5a6878; --line: #d9e0e8; --blue: #1f5eff; --bad: #b42318; --mono: "Cascadia Mono", Consolas, monospace; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f151d; --card: #18212c; --ink: #e8eef5; --soft: #9aa9b9; --line: #2a3644; --blue: #7aa2ff; --bad: #ff8a7a; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+  h1 { font-size: 16px; margin: 0; flex: 1; }
+  button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  button:hover { border-color: var(--blue); }
+  button.go { background: var(--blue); border-color: var(--blue); color: var(--bg); font-weight: 600; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+  textarea { resize: none; height: 62px; }
+  section, footer { padding: 12px 14px; }
+  #setup { display: grid; gap: 8px; background: var(--card); border-bottom: 1px solid var(--line); }
+  #chain { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  #chain > * { scroll-margin-bottom: 150px; }
+  #examples { display: grid; gap: 8px; }
+  #examples button { text-align: left; }
+  .q { align-self: flex-end; max-width: 90%; background: var(--blue); color: var(--bg); padding: 8px 12px; border-radius: 12px 12px 2px 12px; white-space: pre-wrap; }
+  .step { font-size: 12.5px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+  .step b { color: var(--ink); }
+  .call { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+  .name { font: 600 13px var(--mono); color: var(--blue); }
+  pre { margin: 0; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; }
+  summary { cursor: pointer; font-size: 12.5px; color: var(--soft); }
+  .err, .err summary { color: var(--bad); }
+  .answer { background: var(--card); border: 2px solid var(--blue); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+  .answer p, .answer ul { margin: 0 0 8px; } .answer ul { padding-left: 18px; }
+  .answer table { border-collapse: collapse; font-size: 13px; margin-bottom: 8px; } .answer th, .answer td { border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0; text-align: left; vertical-align: top; }
+  footer { position: sticky; bottom: 0; display: grid; gap: 8px; background: var(--card); border-top: 1px solid var(--line); }
+  .row { display: flex; gap: 8px; align-items: center; } .row > :first-child { flex: 1; }
+  .watch { font-size: 13px; }
+  .muted { color: var(--soft); font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <header><h1>WhyMove</h1><button id="new">New</button><button id="log" disabled>Save log</button><button id="gear" aria-expanded="false">Key</button></header>
+  <section id="setup" hidden>
+    <label for="key">Gemini API key</label>
+    <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Paste key"><button id="save" class="go">Connect</button></div>
+    <select id="model" aria-label="Model" hidden></select>
+    <div class="muted" id="setupMsg" role="status">Get a free key at aistudio.google.com/apikey. It is stored in this browser and sent only to Google.</div>
+  </section>
+  <section id="watches" hidden></section>
+  <section id="chain" aria-live="polite">
+    <div id="examples"><div class="muted">Ask why a price moved. Every step the agent takes shows up here.</div></div>
+  </section>
+  <footer>
+    <textarea id="ask" aria-label="Your question" placeholder="Why did Tesla stock move this month?"></textarea>
+    <div class="row"><span class="muted" id="status" role="status"></span><button id="stop" hidden>Stop</button><button id="run" class="go">Investigate</button></div>
+  </footer>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
