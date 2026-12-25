@@ -24,7 +24,7 @@ All in [`extension/tools.js`](extension/tools.js). Each has a described schema, 
 | `watch_price` | Checks a price every minute, sends one notification when it crosses | already crossed → tells the agent the current price |
 
 ## Which tools the agent used
-From real runs with `gemini-3.5-flash-lite`:
+From real runs with `gemini-3.5-flash-lite`. Full logs, with every query, tool call and result: [example 1](logs/example-1.md), [example 2](logs/example-2.md), [example 3](logs/example-3.md), in the same order as the table.
 
 | Example | Tools, in order | Queries | Answer |
 |---|---|---|---|
