@@ -69,7 +69,7 @@ try {
       const md = await exportLog(), name = `logs/example-${i + 1}`;
       writeFileSync(path.join(ROOT, `${name}.md`), md);
       await shot(s, `${name}.png`);
-      console.log(`${name}: ${[...md.matchAll(/Tool call: `(\w+)`/g)].map(m => m[1]).join(' -> ')} | ${/Final answer/.test(md) ? 'answered' : 'NO ANSWER'}`);
+      console.log(`${name}: ${[...md.matchAll(/\*\*Tool call: `(\w+)`/g)].map(m => m[1]).join(' -> ')} | ${/Final answer/.test(md) ? 'answered' : 'NO ANSWER'}`);
       await ev(s, `document.getElementById('new').click()`);
     }
   } else {
@@ -86,7 +86,11 @@ try {
     assert.equal(await ev(s, `document.querySelectorAll('.answer img').length`), 0, 'model text cannot inject HTML');
     await shot(s, 'tests/panel.png');
     const md = await exportLog();
-    assert.match(md, /## Query 4 → LLM/); assert.match(md, /biggest_moves/); assert.match(md, /Final answer \(after 4 queries\)/);
+    assert.match(md, /biggest_moves/); assert.match(md, /Final answer \(after 4 iterations\)/);
+    // every iteration must log the whole conversation it sent: 1, 3, 5, 7 messages, each starting with the last one's
+    const sent = [...md.matchAll(/<summary>Full messages sent[^\n]*\n\n```json\n([\s\S]*?)\n```/g)].map(m => JSON.parse(m[1]));
+    assert.deepEqual(sent.map(x => x.length), [1, 3, 5, 7]);
+    for (let i = 1; i < sent.length; i++) assert.deepEqual(sent[i].slice(0, sent[i - 1].length), sent[i - 1]);
     console.log('chain, error recovery, table, log: ok');
 
     await open(`${base}/stock`); // a normal page becomes the open tab

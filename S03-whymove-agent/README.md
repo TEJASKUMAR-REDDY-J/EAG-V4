@@ -24,9 +24,9 @@ All in [`extension/tools.js`](extension/tools.js). Each has a described schema, 
 | `watch_price` | Checks a price every minute, sends one notification when it crosses | already crossed → tells the agent the current price |
 
 ## Which tools the agent used
-From real runs with `gemini-3.5-flash-lite`. Full logs, with every query, tool call and result: [example 1](logs/example-1.md), [example 2](logs/example-2.md), [example 3](logs/example-3.md), in the same order as the table.
+From real runs with `gemini-3.5-flash-lite`. Full logs, iteration by iteration (what each query sent, the LLM response, tool calls and results): [example 1](logs/example-1.md), [example 2](logs/example-2.md), [example 3](logs/example-3.md), in the same order as the table.
 
-| Example | Tools, in order | Queries | Answer |
+| Example | Tools, in order | Iterations | Answer |
 |---|---|---|---|
 | Find news about Tesla for the last month and link each news date to the price movement on that date | `get_price_history` → `search_news` ×4 (one per big move) | 3 | Table of 4 moves with likely causes, e.g. 7 Dec 2026: −10.36%, SpaceX merger talks called off |
 | Calculate the sum of the exponential values of the first 6 Fibonacci numbers | `calculate` | 2 | ≈ 3162.28 (for 1, 1, 2, 3, 5, 8) |
@@ -35,7 +35,7 @@ From real runs with `gemini-3.5-flash-lite`. Full logs, with every query, tool c
 ## Run it
 1. `chrome://extensions` → Developer mode → **Load unpacked** → `extension/`
 2. Click the WhyMove icon and paste a [Gemini key](https://aistudio.google.com/apikey).
-3. Click an example. **Save log** downloads the full conversation, tool calls and results.
+3. Click an example. **Save log** downloads every iteration: the messages sent, the LLM response, tool calls and results.
 
 ## Tests
 ```

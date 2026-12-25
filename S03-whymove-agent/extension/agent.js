@@ -62,7 +62,7 @@ export async function runAgent({ key, model, backups = [], base, question, histo
   onEvent({ type: 'question', text: question });
 
   for (let step = 1; step <= MAX_STEPS; step++) {
-    onEvent({ type: 'query', step, messages: contents.length });
+    onEvent({ type: 'query', step, messages: contents.length, sent: structuredClone(contents) }); // a copy, so the log shows exactly what this query carried
     const t0 = Date.now();
     const { reply, model: used } = await askModel({ key, models, base, contents, signal, onEvent, patience });
     const cand = reply.candidates?.[0];

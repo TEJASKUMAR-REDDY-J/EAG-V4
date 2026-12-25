@@ -110,17 +110,36 @@ $('examples').append(...EXAMPLES.map(t => el('button', { textContent: t, onclick
 $('new').onclick = () => { contents = []; log = []; $('chain').replaceChildren($('examples')); $('examples').hidden = false; $('log').disabled = true; };
 
 // ---------- log for the repository ----------
-export function logMarkdown(entries) {
-  const block = x => `\n\`\`\`json\n${json(x)}\n\`\`\`\n`;
-  return entries.map(e => ({
-    question: () => `# ${e.text}\n`,
-    query: () => `\n## Query ${e.step} → LLM\n\nSent the whole conversation so far: ${e.messages} message(s).\n`,
+// One section per iteration: everything sent to the LLM, its reply, the tool calls and their results.
+const code = x => `\n\`\`\`json\n${json(x)}\n\`\`\`\n`;
+const cell = s => String(s).replace(/\s+/g, ' ').replaceAll('|', '\\|');
+const describe = p => p.functionCall ? `tool call \`${p.functionCall.name}\`` : p.functionResponse ? `tool result \`${p.functionResponse.name}\`` : `text: "${cell(p.text || '').slice(0, 100)}"`;
+const sentList = sent => sent.map((c, i) => `${i + 1}. **${c.role === 'model' ? 'LLM' : c.parts[0].functionResponse ? 'tools' : 'user'}**: ${c.parts.map(describe).join(', ')}`).join('\n');
+const hideSignature = (k, v) => k === 'thoughtSignature' ? `(${v.length} characters, left out of this log)` : v;
+
+function runMarkdown(run) {
+  const of = (type, step) => run.filter(e => e.type === type && e.step === step);
+  const rows = run.filter(e => e.type === 'query').map(q => {
+    const llm = of('llm', q.step)[0];
+    const did = !llm ? 'no reply' : llm.calls.length ? llm.calls.map(c => `\`${c.name}\``).join(', ') : llm.text ? 'final answer' : 'empty reply';
+    const got = of('tool', q.step).map(t => t.result.error ? `error: ${cell(t.result.error)}` : 'ok').join(', ');
+    return `| ${q.step} | ${q.messages} | ${did} | ${got || '-'} |`;
+  });
+  const body = run.map(e => ({
+    question: () => `# ${e.text}\n\n## Iterations\n\n| Iteration | Messages sent to the LLM | LLM decided | Tool result |\n|---|---|---|---|\n${rows.join('\n')}\n\nThe system prompt and tool schemas also go with every query.\n`,
+    query: () => `\n## Iteration ${e.step}\n\n### Query ${e.step} → LLM\n\nCarries all past interaction, ${e.messages} message${e.messages > 1 ? 's' : ''}:\n\n${sentList(e.sent)}\n\n<details><summary>Full messages sent in query ${e.step}</summary>\n${code(JSON.parse(JSON.stringify(e.sent, hideSignature)))}\n</details>\n`,
     busy: () => `\n_${e.model}: ${e.why}. Switched model._\n`,
-    llm: () => `\n**LLM response** (${e.model}, ${e.ms} ms, ${e.tokens} tokens)${e.calls.length ? `: ${e.text}\n${e.calls.map(c => `\n**Tool call: \`${c.name}\`**\n${block(c.args || {})}`).join('')}` : ': final answer below.\n'}`,
-    tool: () => `\n**Tool result: \`${e.name}\`**\n${block(e.result)}`,
-    final: () => `\n## Final answer (after ${e.steps} queries)\n\n${e.text}\n\n---\n\n`,
-    error: () => `\n**Run ended:** ${e.text}\n\n---\n\n`,
-  })[e.type]()).join('');
+    llm: () => `\n### LLM response ${e.step}\n\n${e.model}, ${e.ms} ms, ${e.tokens} tokens\n${e.calls.length ? `${e.text ? `\n${e.text}\n` : ''}${e.calls.map(c => `\n**Tool call: \`${c.name}\`**\n${code(c.args || {})}`).join('')}` : e.text ? '\nNo more tools needed: final answer below.\n' : '\nEmpty reply, so the agent asks again.\n'}`,
+    tool: () => `\n**Tool result: \`${e.name}\`**\n${code(e.result)}`,
+    final: () => `\n## Final answer (after ${e.steps} iterations)\n\n${e.text}\n`,
+    error: () => `\n**Run ended:** ${e.text}\n`,
+  })[e.type]());
+  return body.join('');
+}
+export function logMarkdown(entries) {
+  const runs = [];
+  for (const e of entries) e.type === 'question' ? runs.push([e]) : runs.at(-1).push(e);
+  return runs.map(runMarkdown).join('\n---\n\n');
 }
 $('log').onclick = () => {
   const url = URL.createObjectURL(new Blob([logMarkdown(log)], { type: 'text/markdown' }));
