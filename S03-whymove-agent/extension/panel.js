@@ -60,7 +60,7 @@ const draw = {
 };
 
 // just enough markdown for answers: tables, bullets, bold. Built as DOM nodes, so model text can never inject HTML.
-function inline(s) { return s.split(/(\*\*[^*]+\*\*)/).map(p => (/^\*\*.+\*\*$/.test(p) ? el('b', { textContent: p.slice(2, -2) }) : p)); }
+function inline(s) { return s.replaceAll('`', '').split(/(\*\*[^*]+\*\*)/).map(p => (/^\*\*.+\*\*$/.test(p) ? el('b', { textContent: p.slice(2, -2) }) : p)); }
 function markdown(text) {
   const out = [], rows = text.split('\n');
   for (let i = 0; i < rows.length; i++) {
