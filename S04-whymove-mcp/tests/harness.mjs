@@ -8,7 +8,7 @@ export const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const env = Object.fromEntries((existsSync(path.join(ROOT, '.env')) ? readFileSync(path.join(ROOT, '.env'), 'utf8') : '').split(/\r?\n/).filter(l => l.includes('=')).map(l => [l.slice(0, l.indexOf('=')).trim(), l.slice(l.indexOf('=') + 1).trim().replace(/^["']|["']$/g, '')]));
 
-export async function start({ port, profile = '.test-profile', headless = true, size = [420, 900] }) {
+export async function start({ port, profile = '.test-profile', headless = true, size = [420, 900], scale = 1 }) {
   const PROFILE = path.join(ROOT, profile), DATA = path.join(PROFILE, 'server-data');
   rmSync(PROFILE, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   const url = `http://127.0.0.1:${port}/mcp`;
@@ -25,7 +25,7 @@ export async function start({ port, profile = '.test-profile', headless = true, 
   const keys = JSON.parse(readFileSync(path.join(DATA, 'keys.json'), 'utf8'));
 
   const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe'].find(existsSync);
-  const chrome = spawn(CHROME, [`--user-data-dir=${PROFILE}/chrome`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--no-first-run', ...(headless ? ['--headless=new'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
+  const chrome = spawn(CHROME, [`--user-data-dir=${PROFILE}/chrome`, '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', '--no-first-run', `--force-device-scale-factor=${scale}`, ...(headless ? ['--headless=new'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
   let seq = 0, buf = ''; const waiting = new Map(), errors = [], worlds = new Map(); // worlds: every page and frame we can run code in
   chrome.stdio[4].on('data', c => {
     buf += c;
@@ -44,7 +44,7 @@ export async function start({ port, profile = '.test-profile', headless = true, 
   const open = async (link, w, h) => {
     const { targetId } = await send('Target.createTarget', { url: link });
     const { sessionId: s } = await send('Target.attachToTarget', { targetId, flatten: true });
-    if (w) await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }, s);
+    if (w) await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 0, mobile: false }, s);
     await sleep(700); return { s, targetId };
   };
   // run code in the newest Prefab frame whose text contains `text`

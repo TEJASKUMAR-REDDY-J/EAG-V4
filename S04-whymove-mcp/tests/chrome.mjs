@@ -50,6 +50,7 @@ try {
   await page(`(document.getElementById('key').value = 'k', document.getElementById('save').click(), document.getElementById('serverKey').value = 'wrong key', document.getElementById('saveServer').click())`);
   await until(() => page(`/did not accept/.test(document.getElementById('serverMsg').textContent)`), 'wrong key message');
   await page(`(document.getElementById('serverKey').value = ${JSON.stringify(t.keys.editor)}, document.getElementById('saveServer').click())`);
+  await until(() => page(`document.getElementById('setupMsg').textContent.startsWith('Connected')`), 'Gemini connection');
   await until(() => page(`/Connected with 9 tools/.test(document.getElementById('serverMsg').textContent)`), 'server connection');
   ok('a wrong server key is explained, the right one connects');
 
