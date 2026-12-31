@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<script>
+  // Shows UI code from the MCP server. This page has no access to the plugin, its keys, or the network (see "sandbox" in manifest.json).
+  addEventListener('message', e => { if (e.source === parent && e.data?.html) { document.open(); document.write(e.data.html + '<style>html { overflow-x: hidden }</style>'); document.close(); } }, { once: true });
+</script>

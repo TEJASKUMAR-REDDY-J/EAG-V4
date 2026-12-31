@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "WhyMove: the price detective agent",
+  "version": "2.0.0",
+  "description": "An AI agent that works out why a price moved, saves the case to a file through its own MCP server, and shows it on a live dashboard.",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "alarms",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "Open WhyMove",
+    "default_icon": {
+      "32": "icons/32.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "32": "icons/32.png",
+    "128": "icons/128.png"
+  },
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3qP1Un6kL0ytfIx/+IlFDkdyVZObEXu1eN3710S0cisCkGfbSArBTcPBKc3IUGmGKtuTlzW/vwzBV7Xz9k5MpXQfaszE2hLF+fvmijqBTppqt4NPBk8uASMUs2W7zDfUwjtsNhEjjy22awJKgbEhYiRxgz8ZOsAXYKKHrRwQotXg/M4Vnzn6+ZLqXegJDXRhWArOPYPLhJIf5iMeTPbl+kdkMXn4bIlsfCz2vjtl3CtU5bIYU1xWKOY1OO2TQedckCto0DwLo8JrdQwU7eusdVq8ijMSAjXcWwhRVcPW4jnlfW3QV+ld+komCTE8T9CVc3Z+p73pZ5u6splsGeIsMQIDAQAB",
+  "sandbox": {
+    "pages": [
+      "sandbox.html"
+    ]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts allow-forms; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'"
+  }
+}

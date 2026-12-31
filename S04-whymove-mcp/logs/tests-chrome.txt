@@ -1,0 +1,14 @@
+ok  a wrong server key is explained, the right one connects
+ok  one prompt: internet, file and UI tools, with one error recovered
+ok  the Prefab dashboard is drawn, and saved text cannot run as code or template
+ok  charts and notes work; a note is saved to the file from the UI
+ok  "Ask the agent" only fills in the question
+ok  the UI frame has no network and no access to the keys
+ok  refusing, or pressing Stop at the question, changes nothing
+ok  an approved change is saved
+ok  the board opens a case in place
+ok  the dashboard opens in its own tab, its size filter works, and a missing case is explained
+ok  the log holds approvals and clicks, and no key
+ok  a read-only key is refused by the server
+ok  without the server the agent says so; after a restart the approved delete works
+ALL CHROME CHECKS PASSED

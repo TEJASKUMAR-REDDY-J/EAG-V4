@@ -1,0 +1,45 @@
+:root { --bg: #f4f6f9; --card: #fff; --ink: #14202e; --soft: #5a6878; --line: #d9e0e8; --blue: #1f5eff; --bad: #b42318; --mono: "Cascadia Mono", Consolas, monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f151d; --card: #18212c; --ink: #e8eef5; --soft: #9aa9b9; --line: #2a3644; --blue: #7aa2ff; --bad: #ff8a7a; color-scheme: dark; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+h1 { font-size: 16px; margin: 0; flex: 1; }
+button { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+button:hover { border-color: var(--blue); }
+button.go { background: var(--blue); border-color: var(--blue); color: var(--bg); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+textarea { resize: none; height: 62px; }
+section, footer { padding: 12px 14px; }
+#setup { display: grid; gap: 8px; background: var(--card); border-bottom: 1px solid var(--line); }
+#chain { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+#chain > * { scroll-margin: 10px 0 150px; }
+#examples { display: grid; gap: 8px; }
+#examples button { text-align: left; }
+.q { align-self: flex-end; max-width: 90%; background: var(--blue); color: var(--bg); padding: 8px 12px; border-radius: 12px 12px 2px 12px; white-space: pre-wrap; }
+.step { font-size: 12.5px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.step b { color: var(--ink); }
+.call { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; }
+.name { font: 600 13px var(--mono); color: var(--blue); }
+pre { margin: 0; font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; }
+summary { cursor: pointer; font-size: 12.5px; color: var(--soft); }
+.err, .err summary { color: var(--bad); }
+.answer { background: var(--card); border: 2px solid var(--blue); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+.answer p, .answer ul { margin: 0 0 8px; } .answer ul { padding-left: 18px; }
+.answer table { border-collapse: collapse; font-size: 13px; margin-bottom: 8px; } .answer th, .answer td { border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0; text-align: left; vertical-align: top; }
+footer { position: sticky; bottom: 0; display: grid; gap: 8px; background: var(--card); border-top: 1px solid var(--line); }
+.row { display: flex; gap: 8px; align-items: center; } .row > :first-child { flex: 1; }
+.watch { font-size: 13px; }
+.muted { color: var(--soft); font-size: 12.5px; }
+.name small { font: 12px "Segoe UI", system-ui, sans-serif; color: var(--soft); margin-left: 6px; }
+.ui { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.ui .bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 13px; }
+iframe.app { display: block; width: 100%; height: 420px; border: 0; background: var(--card); }
+.full { background: var(--card); height: 100vh; overflow: hidden; } .full iframe.app { flex: 1; min-height: 0; } .full > p { padding: 10px 16px; margin: 0; }
+.verdict { border-left: 3px solid var(--blue); padding: 4px 10px; font-size: 13px; white-space: pre-wrap; } .verdict.no { border-color: var(--bad); }
+.warn { background: var(--card); border: 1px solid var(--bad); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+dialog.approval { border: 0; border-radius: 14px; padding: 20px; width: min(420px, calc(100vw - 32px)); max-height: 85vh; overflow: auto; background: var(--card); color: var(--ink); box-shadow: 0 20px 60px rgb(0 0 0 / .4); overflow-wrap: anywhere; }
+dialog.approval::backdrop { background: rgb(8 12 18 / .6); }
+.approval h2 { font-size: 13px; margin: 0 0 10px; color: var(--bad); } .approval p { margin: 0 0 10px; } .approval .ask { font-size: 16px; font-weight: 600; }
+.approval .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; } .danger { background: var(--bad); border-color: var(--bad); color: var(--card); font-weight: 600; }

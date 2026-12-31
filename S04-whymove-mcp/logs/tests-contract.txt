@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.7, pytest-9.2.0, pluggy-1.7.0 -- F:\EAG V4\S04-whymove-mcp\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: F:\EAG V4\S04-whymove-mcp
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.17.0, platformdirs-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 35 items
+
+tests/test_contract.py::test_every_tool_has_a_described_schema PASSED    [  2%]
+tests/test_contract.py::test_internet_file_and_ui_work_together PASSED   [  5%]
+tests/test_contract.py::test_read_only_caller_cannot_change_anything PASSED [  8%]
+tests/test_contract.py::test_only_the_plugin_with_a_key_gets_in PASSED   [ 11%]
+tests/test_contract.py::test_nothing_changes_when_the_person_says_no[False] PASSED [ 14%]
+tests/test_contract.py::test_nothing_changes_when_the_person_says_no[None] PASSED [ 17%]
+tests/test_contract.py::test_the_model_cannot_approve_itself PASSED      [ 20%]
+tests/test_contract.py::test_an_approval_is_for_one_action_once PASSED   [ 22%]
+tests/test_contract.py::test_approval_is_void_if_the_case_changed_or_time_ran_out PASSED [ 25%]
+tests/test_contract.py::test_older_mcp_clients_are_asked_too PASSED      [ 28%]
+tests/test_contract.py::test_bad_input_gets_a_helpful_error PASSED       [ 31%]
+tests/test_contract.py::test_the_model_cannot_invent_evidence PASSED     [ 34%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[../../secrets] PASSED [ 37%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[..\\keys] PASSED [ 40%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[/etc/passwd] PASSED [ 42%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[C:\\x] PASSED  [ 45%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[] PASSED       [ 48%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[a/b] PASSED    [ 51%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[keys.json] PASSED [ 54%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[UPPER] PASSED  [ 57%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 60%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[\xe9] PASSED   [ 62%]
+tests/test_contract.py::test_ids_cannot_escape_the_folder[a\x00b] PASSED [ 65%]
+tests/test_contract.py::test_odd_titles_are_safe PASSED                  [ 68%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[] PASSED [ 71%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[{] PASSED [ 74%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[[]] PASSED [ 77%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[null] PASSED [ 80%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[{"case_id": "why-tesla-moved"}] PASSED [ 82%]
+tests/test_contract.py::test_a_damaged_file_breaks_nothing_else[\ud7ff\x00] PASSED [ 85%]
+tests/test_contract.py::test_a_failed_save_keeps_the_old_file PASSED     [ 88%]
+tests/test_contract.py::test_a_deleted_data_folder_is_not_fatal PASSED   [ 91%]
+tests/test_contract.py::test_changes_at_the_same_moment_are_not_lost PASSED [ 94%]
+tests/test_contract.py::test_untrusted_text_never_becomes_part_of_the_ui PASSED [ 97%]
+tests/test_contract.py::test_network_trouble_is_explained PASSED         [100%]
+
+============================= 35 passed in 23.00s =============================

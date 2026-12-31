@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WhyMove</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>WhyMove</h1><button id="new">New</button><button id="log" disabled>Save log</button><button id="gear" aria-expanded="false">Settings</button></header>
+  <section id="setup" hidden>
+    <label for="key">Gemini API key</label>
+    <div class="row"><input id="key" type="password" autocomplete="off" placeholder="Paste key"><button id="save" class="go">Connect</button></div>
+    <select id="model" aria-label="Model" hidden></select>
+    <div class="muted" id="setupMsg" role="status">Get a free key at aistudio.google.com/apikey. It is stored in this browser and sent only to Google.</div>
+    <label for="serverKey">Case server key</label>
+    <div class="row"><input id="serverKey" type="password" autocomplete="off" placeholder="Paste the editor or read-only key"><button id="saveServer" class="go">Connect</button></div>
+    <div class="muted" id="serverMsg" role="status">Start the case server (start.bat). Its window shows both keys.</div>
+  </section>
+  <section id="watches" hidden></section>
+  <section id="chain" aria-live="polite">
+    <div id="examples"><div class="muted">Ask why a price moved. Every step the agent takes shows up here, and saved cases open as a dashboard.</div></div>
+  </section>
+  <footer>
+    <textarea id="ask" aria-label="Your question" maxlength="4000" placeholder="Why did Tesla stock move this month?"></textarea>
+    <div class="row"><span class="muted" id="status" role="status"></span><button id="stop" hidden>Stop</button><button id="run" class="go">Investigate</button></div>
+  </footer>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
